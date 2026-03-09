@@ -64,3 +64,24 @@ void List::append(int d){
 }
 
 //Write List::remove() here
+void List::remove(int d){
+	Node *toDelete;
+	if(d == 0){
+        toDelete = root;      // เก็บตำแหน่ง root เดิมไว้
+        root = root->next;    // เลื่อน root ไปยังตัวถัดไป
+    } 
+    // 3. กรณีลบตำแหน่งอื่นๆ
+    else {
+        Node *prev = root;
+        // วนลูปไปจนถึง Node ก่อนหน้าตำแหน่งที่จะลบ (idx-1)
+        for(int i = 0; i < d - 1; i++){
+            prev = prev->next;
+        }
+        toDelete = prev->next;       // ตัวที่จะลบคือตัวถัดจาก prev
+        prev->next = toDelete->next; // เชื่อม prev ข้ามตัวที่จะลบไปหาตัวถัดไปเลย
+    }
+
+    delete toDelete; // ลบตัวที่เก็บไว้ (จะแสดงข้อความ "... was deleted")
+    size--;
+
+}
